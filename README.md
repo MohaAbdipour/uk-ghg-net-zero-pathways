@@ -44,6 +44,28 @@ python -m unittest discover -s tests -v
 
 The scripts write compact CSV tables to `outputs/tables` and publication-ready figures to `outputs/figures`. The automated checks reconcile the principal totals, scopes, targets and uncertainty intervals against the source workbook.
 
+## R Markdown report: UK LULUCF, 1990-2024
+
+[`reports/lulucf_report.Rmd`](reports/lulucf_report.Rmd) reads Table 1.2 of the same DESNZ workbook in R and reports net land use, land use change and forestry (LULUCF) emissions and removals by subsector. It runs seven quality checks and stops if any fails:
+
+- the source file's checksum;
+- geographical coverage;
+- complete years;
+- missing values;
+- categories summing to sector totals;
+- sectors summing to the grand total;
+- a cross-check against the Python pipeline's sector totals.
+
+The rendered report is [`reports/lulucf_report.md`](reports/lulucf_report.md).
+
+To rebuild it, open the `.Rmd` file in RStudio and click **Knit**, or run in R from the project folder:
+
+```r
+rmarkdown::render("reports/lulucf_report.Rmd", output_format = "all")
+```
+
+It needs R with the readxl, dplyr, tidyr, ggplot2, digest and rmarkdown packages.
+
 ## Sources and licence
 
 The source workbook is an Accredited Official Statistics release and is available under the Open Government Licence v3.0. Full URLs, attribution, retrieval date, scope notes and the source-file checksum are recorded in [docs/data-sources.md](docs/data-sources.md).
